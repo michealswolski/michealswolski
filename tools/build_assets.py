@@ -23,9 +23,9 @@ from pathlib import Path
 SANS = "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'SF Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace"
 
-PROFILE_TITLE = "Automotive &amp; Embedded Security"
+PROFILE_TITLE = "Cybersecurity Engineer"
 PROFILE_TAGLINE = "Defensive tools for vehicles, firmware, and AI."
-PROFILE_DETAILS = "Firmware trust, AI agent governance, and detection engineering."
+PROFILE_DETAILS = "Automotive and embedded security, AI agent governance, and detection engineering."
 
 THEMES = {
     "dark": {
@@ -59,7 +59,7 @@ THEMES = {
 }
 
 ROLES = [
-    PROFILE_TITLE,
+    f"{PROFILE_TITLE}  ·  secure by construction",
     "Firmware Trust  ·  secure boot and software inventory",
     "AI Agent Governance  ·  risk scoring and human approval",
     "Detection &amp; Response  ·  alert triage and investigation",
@@ -244,18 +244,13 @@ def hero(t: dict) -> str:
         f'stroke="url(#hEdge)" stroke-width="1.8"/>')
     add(f'      <path class="beat" d="{hx}" fill="none" stroke="{t["cyan"]}" stroke-width="6" '
         f'stroke-opacity="0.16"/>')
-    # Same silhouette as icon-car.svg, scaled up 2.3x to fill the hex the way
-    # the padlock used to -- one glyph vocabulary, not two different car
-    # drawings on the same page.
-    car = ('M-22.1 5.5 -17.9 -4.1a4.6 4.6 0 0 1 4.4 -3.0h4.1'
-           'M-9.0 -7.1h13.3a4.6 4.6 0 0 1 4.4 3.0l4.1 9.7'
-           'M-22.1 5.5h44.2M-22.1 5.5v5.3h6.7M22.1 5.5v5.3h-6.7'
-           'M-15.9 10.8a4.8 4.8 0 1 0 9.7 0a4.8 4.8 0 1 0 -9.7 0'
-           'M6.2 10.8a4.8 4.8 0 1 0 9.7 0a4.8 4.8 0 1 0 -9.7 0')
-    add(f'      <g transform="translate({EMB_CX},{EMB_CY})" fill="none" stroke="{t["cyan_l"]}" '
-        f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">')
-    add(f'        <path d="{car}"/>')
-    add('      </g>')
+    add(f'      <path d="M{EMB_CX - 14} {EMB_CY - 6} v-9 a14 14 0 0 1 28 0 v9" fill="none" '
+        f'stroke="{t["cyan_l"]}" stroke-width="2.4" stroke-linecap="round"/>')
+    add(f'      <rect x="{EMB_CX - 22}" y="{EMB_CY - 6}" width="44" height="34" rx="7" fill="none" '
+        f'stroke="{t["cyan_l"]}" stroke-width="2.4"/>')
+    add(f'      <circle cx="{EMB_CX}" cy="{EMB_CY + 8}" r="3.4" fill="{t["green"]}"/>')
+    add(f'      <path d="M{EMB_CX} {EMB_CY + 11} v7" stroke="{t["green"]}" stroke-width="2.4" '
+        f'stroke-linecap="round"/>')
     add(f'      <text x="{EMB_CX}" y="{EMB_CY + 98}" text-anchor="middle" font-family="{MONO}" '
         f'font-size="10.5" letter-spacing="3.4" fill="{t["faint"]}">TRUST · VERIFY · SHIP</text>')
     add('    </g>')
@@ -737,17 +732,13 @@ def hero_compact(t: dict) -> str:
         f'stroke="url(#oEdge)" stroke-width="1.6"/>')
     add(f'      <path class="beat" d="{hx}" fill="none" stroke="{t["cyan"]}" stroke-width="5" '
         f'stroke-opacity="0.16"/>')
-    # Same silhouette as the desktop hero's emblem and icon-car.svg, scaled to
-    # this smaller hex.
-    co_car = ('M-15.8 4.0 -12.9 -3.0a3.3 3.3 0 0 1 3.1 -2.1h3.0'
-              'M-6.4 -5.1h9.6a3.3 3.3 0 0 1 3.1 2.1l3.0 6.9'
-              'M-15.8 4.0h31.6M-15.8 4.0v3.8h4.8M15.8 4.0v3.8h-4.8'
-              'M-11.4 7.8a3.5 3.5 0 1 0 6.9 0a3.5 3.5 0 1 0 -6.9 0'
-              'M4.5 7.8a3.5 3.5 0 1 0 6.9 0a3.5 3.5 0 1 0 -6.9 0')
-    add(f'      <g transform="translate({CO_CX},{CO_EY})" fill="none" stroke="{t["cyan_l"]}" '
-        f'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">')
-    add(f'        <path d="{co_car}"/>')
-    add('      </g>')
+    add(f'      <path d="M{CO_CX - 10} {CO_EY - 5} v-6.5 a10 10 0 0 1 20 0 v6.5" fill="none" '
+        f'stroke="{t["cyan_l"]}" stroke-width="2.2" stroke-linecap="round"/>')
+    add(f'      <rect x="{CO_CX - 16}" y="{CO_EY - 5}" width="32" height="25" rx="5" fill="none" '
+        f'stroke="{t["cyan_l"]}" stroke-width="2.2"/>')
+    add(f'      <circle cx="{CO_CX}" cy="{CO_EY + 4}" r="2.6" fill="{t["green"]}"/>')
+    add(f'      <path d="M{CO_CX} {CO_EY + 6} v5" stroke="{t["green"]}" stroke-width="2.2" '
+        f'stroke-linecap="round"/>')
     add('    </g>')
 
     # ---- name, rule, roles
