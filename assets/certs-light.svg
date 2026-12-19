@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="162" viewBox="0 0 600 162" role="img" aria-label="Certifications">
-  <title>Certifications</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="162" viewBox="0 0 600 162" role="img" aria-label="Cisco Networking Academy coursework and IT help desk training">
+  <title>Technical training</title>
   <defs>
     <clipPath id="cTile"><rect width="276" height="138" rx="14"/></clipPath>
     <linearGradient id="cEdge0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.8"/><stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.14"/></linearGradient>
@@ -35,11 +35,11 @@
         <circle r="10.8" fill="#1D4ED8" fill-opacity="0.12" stroke="#1D4ED8" stroke-opacity="0.45" stroke-width="1.1"/>
         <g fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-5.6 -4.2h3.9a2.3 2.3 0 0 1 0 4.6h-4.3a2.3 2.3 0 0 0 0 4.6h3.9"/><circle cx="-5.6" cy="-4.2" r="1.4"/><circle cx="5.2" cy="5" r="1.4"/><path d="M0.5 5h3.3"/></g>
       </g>
-      <text x="74" y="40" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">CCNA</text>
+      <text x="74" y="40" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Networking</text>
       <text x="74" y="60" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Cisco Networking Academy</text>
       <path d="M22 86H254" stroke="#CBD5E1" stroke-width="1"/>
       <circle class="pip p0" cx="30" cy="108" r="3.6" fill="#1D4ED8"/>
-      <text x="43" y="112" font-family="'SF Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.6" fill="#64748B">NETWORKING</text>
+      <text x="43" y="112" font-family="'SF Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.6" fill="#64748B">COURSEWORK</text>
     </g>
   </g>
   <g transform="translate(312,12)">

@@ -10,9 +10,8 @@ Two rules keep these safe wherever they are rendered:
     -- reduced-motion preference, a renderer without SMIL, a still thumbnail --
     the artwork still reads correctly. Nothing important is hidden behind an
     animation that may not play.
-  * Perpetual loops use CSS so they can be switched off inside a
-    @media (prefers-reduced-motion: reduce) block. One-shot intros use SMIL with
-    fill="freeze" and a leading hold, so they settle into the base state.
+  * Use CSS animations so they can be switched off inside a
+    @media (prefers-reduced-motion: reduce) block.
 
 Usage: python3 tools/build_assets.py [output_dir]
 """
@@ -23,6 +22,10 @@ from pathlib import Path
 
 SANS = "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'SF Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace"
+
+PROFILE_TITLE = "Automotive &amp; Embedded Security"
+PROFILE_TAGLINE = "Defensive tools for vehicles, firmware, and AI."
+PROFILE_DETAILS = "Firmware trust, AI agent governance, and detection engineering."
 
 THEMES = {
     "dark": {
@@ -56,10 +59,10 @@ THEMES = {
 }
 
 ROLES = [
-    "Cybersecurity  |  Automotive Cybersecurity",
-    "Automotive &amp; Embedded  ·  CAN / UDS / secure boot",
-    "AI Agent Security  ·  guardrails, audit trails, human approval",
-    "Full-Stack &amp; Automation  ·  ship the whole system",
+    PROFILE_TITLE,
+    "Firmware Trust  ·  secure boot and software inventory",
+    "AI Agent Governance  ·  risk scoring and human approval",
+    "Detection &amp; Response  ·  alert triage and investigation",
 ]
 
 PILLS_A = ["Threat Modeling", "CAN / UDS", "AI Agent Security", "Secure Boot", "PKI"]
@@ -106,9 +109,8 @@ def hero(t: dict) -> str:
 
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{HERO_W}" height="{HERO_H}" '
         f'viewBox="0 0 {HERO_W} {HERO_H}" role="img" '
-        f'aria-label="Micheal Wolski — Cybersecurity | Automotive Cybersecurity. '
-        f'Embedded security, AI agent security, and security automation.">')
-    add('  <title>Micheal Wolski — Cybersecurity | Automotive Cybersecurity</title>')
+        f'aria-label="Micheal Wolski — {PROFILE_TITLE}. {PROFILE_DETAILS}">')
+    add(f'  <title>Micheal Wolski — {PROFILE_TITLE}</title>')
 
     # ------------------------------------------------------------------ defs
     add('  <defs>')
@@ -118,8 +120,6 @@ def hero(t: dict) -> str:
     add(f'    <linearGradient id="hName" x1="0%" y1="0%" x2="100%" y2="0%">'
         f'<stop offset="0%" stop-color="{t["cyan_l"]}"/><stop offset="48%" stop-color="{t["blue"]}"/>'
         f'<stop offset="100%" stop-color="{t["green"]}"/>'
-        f'<animate attributeName="x1" values="-40%;60%;-40%" dur="9s" repeatCount="indefinite"/>'
-        f'<animate attributeName="x2" values="60%;160%;60%" dur="9s" repeatCount="indefinite"/>'
         f'</linearGradient>')
     add(f'    <linearGradient id="hEdge" x1="0%" y1="0%" x2="100%" y2="100%">'
         f'<stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.85"/>'
@@ -152,13 +152,8 @@ def hero(t: dict) -> str:
     add('  </defs>')
 
     # ----------------------------------------------------------------- style
-    # Reveal animations use fill-mode `backwards`: the from-state applies only
-    # during the delay, so with animations disabled every element sits at its
-    # natural, visible value.
     add('  <style>')
-    add('    .fade{animation:fadeIn .7s ease-out backwards}')
     add('    .type{animation:type 1.45s steps(24,end) .35s backwards}')
-    add('    .wipe{animation:wipe .95s cubic-bezier(.16,.9,.24,1) 2.05s backwards}')
     add('    .grow{transform-box:fill-box;transform-origin:left center;'
         'animation:grow .8s cubic-bezier(.16,.9,.24,1) 2.75s backwards}')
     add('    .drift-a{animation:driftA 13s ease-in-out infinite}')
@@ -178,9 +173,7 @@ def hero(t: dict) -> str:
     add('    .caret{animation:blink 1.06s steps(1,end) 1.8s infinite}')
     add('    .wave{animation:wave 5.5s linear infinite}')
     add('    .live{animation:live 2.2s ease-in-out infinite}')
-    add('    @keyframes fadeIn{from{opacity:0}}')
     add('    @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}')
-    add('    @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}')
     add('    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}')
     add('    @keyframes driftA{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-20px)}}')
     add('    @keyframes driftB{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,18px)}}')
@@ -198,7 +191,7 @@ def hero(t: dict) -> str:
     add('    @keyframes wave{to{transform:translateX(-216px)}}')
     add('    @keyframes live{0%,100%{opacity:.35}50%{opacity:1}}')
     add('    @media (prefers-reduced-motion: reduce){')
-    add('      .fade,.type,.wipe,.grow,.drift-a,.drift-b,.drift-c,.grid-pan,.scan,.spark,'
+    add('      .type,.grow,.drift-a,.drift-b,.drift-c,.grid-pan,.scan,.spark,'
         '.ring-cw,.ring-ccw,.radar,.beat,.caret,.wave,.live,.role{animation:none}')
     add('    }')
     add('  </style>')
@@ -284,7 +277,7 @@ def hero(t: dict) -> str:
     add('    </g>')
 
     # -------------------------------------------------------- name and roles
-    add('    <g class="wipe" transform="translate(56,158)">')
+    add('    <g transform="translate(56,158)">')
     add(f'      <text x="0" y="0" font-family="{SANS}" font-size="60" font-weight="800" '
         f'letter-spacing="-0.5" fill="url(#hName)" filter="url(#hGlow)">MICHEAL WOLSKI</text>')
     add('    </g>')
@@ -299,20 +292,19 @@ def hero(t: dict) -> str:
     add('    </g>')
 
     # ------------------------------------------------------------- tagline
-    add('    <g class="fade" style="animation-delay:3.0s">')
+    add('    <g>')
     add(f'      <rect x="56" y="234" width="600" height="42" rx="11" fill="{t["panel"]}" '
         f'fill-opacity="{t["panel_op"]}" stroke="{t["cyan"]}" stroke-opacity="0.28" stroke-width="1"/>')
     add(f'      <text x="76" y="261" font-family="{SANS}" font-size="15" fill="{t["text"]}">'
-        f'Security that survives contact with production — not just the threat model.</text>')
+        f'{PROFILE_TAGLINE}</text>')
     add('    </g>')
 
     # --------------------------------------------------------------- pills
-    for row, (pills, y) in enumerate(((PILLS_A, 296), (PILLS_B, 334))):
+    for pills, y in ((PILLS_A, 296), (PILLS_B, 334)):
         x = 56.0
         for i, label in enumerate(pills):
             w = _pill_width(label)
-            delay = round(3.35 + row * 0.22 + i * 0.09, 2)
-            add(f'    <g class="fade" style="animation-delay:{delay}s">')
+            add('    <g>')
             add(f'      <rect x="{x}" y="{y}" width="{w}" height="30" rx="15" fill="{t["panel"]}" '
                 f'fill-opacity="{t["panel_op"]}" stroke="{t["stroke"]}" stroke-width="1"/>')
             add(f'      <circle cx="{x + 15}" cy="{y + 15}" r="3" fill="{t[DOT_COLORS[i % 3]]}"/>')
@@ -322,17 +314,15 @@ def hero(t: dict) -> str:
             x += w + 10
 
     # ------------------------------------------------------------- HUD bar
-    add('    <g class="fade" style="animation-delay:3.7s">')
+    add('    <g>')
     add(f'      <rect x="40" y="382" width="1200" height="44" rx="13" fill="{t["panel"]}" '
         f'fill-opacity="{t["panel_op"]}" stroke="{t["stroke"]}" stroke-width="1"/>')
     add(f'      <circle class="live" cx="66" cy="404" r="4.2" fill="{t["green"]}"/>')
     add(f'      <text x="80" y="409" font-family="{MONO}" font-size="12" letter-spacing="1.6" '
-        f'fill="{t["green"]}">OPEN TO WORK</text>')
-    add(f'      <line x1="204" y1="393" x2="204" y2="415" stroke="{t["stroke"]}" stroke-width="1"/>')
-    add(f'      <text x="222" y="409" font-family="{MONO}" font-size="12" fill="{t["dim"]}">Michigan, USA</text>')
-    add(f'      <line x1="342" y1="393" x2="342" y2="415" stroke="{t["stroke"]}" stroke-width="1"/>')
-    add(f'      <text x="360" y="409" font-family="{MONO}" font-size="12" fill="{t["dim"]}">'
-        f'B.S. Information Assurance &amp; Cyber Defense — EMU, Cum Laude</text>')
+        f'fill="{t["green"]}">METRO DETROIT</text>')
+    add(f'      <line x1="214" y1="393" x2="214" y2="415" stroke="{t["stroke"]}" stroke-width="1"/>')
+    add(f'      <text x="232" y="409" font-family="{MONO}" font-size="12" fill="{t["dim"]}">'
+        f'B.S. Information Assurance &amp; Cyber Defense · EMU, 2026</text>')
     add('      <g transform="translate(1004,393)">')
     add('        <g clip-path="url(#hWaveClip)">')
     seg = ("M0 22 h12 V8 h16 V22 h10 V8 h8 V22 h20 V8 h12 V22 h14 V8 h18 V22 h10 V8 h14 V22 "
@@ -366,12 +356,12 @@ HALF = CARD_W // 2
 # Two-up fields stay inside a 96px column; the wide one gets its own row so the
 # longer value can never collide with the column beside it.
 CRED_FIELDS = [
-    ("ID", "MW-0xC5"),
-    ("CLEARANCE", "ENGINEER"),
-    ("STATUS", "ACTIVE"),
-    ("REGION", "MI · USA"),
+    ("FIELD", "PRODUCT SEC."),
+    ("REGION", "METRO DETROIT"),
+    ("DEGREE", "B.S. IACD"),
+    ("CLASS", "2026"),
 ]
-CRED_WIDE = ("FOCUS", "AUTOMOTIVE · EMBEDDED · AI AGENTS")
+CRED_WIDE = ("FOCUS", "VEHICLES · EMBEDDED · AI")
 
 BARCODE = [2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 1, 2, 3, 1, 2, 1, 3, 2, 4, 1, 2, 1, 3, 1, 2]
 
@@ -382,8 +372,8 @@ def credential(t: dict) -> str:
 
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{CRED_W}" height="{CRED_H}" '
         f'viewBox="0 0 {CRED_W} {CRED_H}" role="img" '
-        f'aria-label="Security credential badge for Micheal Wolski, cybersecurity and automotive product security">')
-    add('  <title>Micheal Wolski — security credential</title>')
+        f'aria-label="Micheal Wolski — product cybersecurity profile badge">')
+    add('  <title>Micheal Wolski — profile badge</title>')
 
     add('  <defs>')
     add(f'    <linearGradient id="cStrap" x1="0%" y1="0%" x2="0%" y2="100%">'
@@ -457,7 +447,7 @@ def credential(t: dict) -> str:
     for sy in (48, 104):
         add(f'    <text x="0" y="{sy}" text-anchor="middle" font-family="{MONO}" font-size="7.5" '
             f'letter-spacing="1.1" fill="{t["strap_text"]}" opacity="0.92" '
-            f'transform="rotate(90 0 {sy})">AUTHORIZED</text>')
+            f'transform="rotate(90 0 {sy})">PRODUCT SEC</text>')
 
     add(f'    <g transform="translate(0,{CARD_Y - 28})">')
     add(f'      <rect x="-14" y="0" width="28" height="16" rx="4" fill="{t["clasp"]}" '
@@ -475,7 +465,7 @@ def credential(t: dict) -> str:
 
     add(f'        <rect x="{-HALF}" y="0" width="{CARD_W}" height="36" fill="{t["cyan"]}" opacity="0.16"/>')
     add(f'        <text x="0" y="23" text-anchor="middle" font-family="{MONO}" font-size="11.5" '
-        f'letter-spacing="2.6" fill="{t["cyan_l"]}">SECURITY CREDENTIAL</text>')
+        f'letter-spacing="2.6" fill="{t["cyan_l"]}">PRODUCT SECURITY</text>')
     add(f'        <line x1="{-HALF}" y1="36" x2="{HALF}" y2="36" stroke="{t["cyan"]}" '
         f'stroke-opacity="0.35" stroke-width="1"/>')
 
@@ -493,7 +483,7 @@ def credential(t: dict) -> str:
     add(f'          <text x="0" y="170" text-anchor="middle" font-family="{SANS}" font-size="20" '
         f'font-weight="800" letter-spacing="0.4" fill="{t["head"]}">MICHEAL WOLSKI</text>')
     add(f'          <text x="0" y="190" text-anchor="middle" font-family="{MONO}" font-size="10" '
-        f'letter-spacing="1.6" fill="{t["cyan"]}">CYBERSECURITY | AUTOMOTIVE</text>')
+        f'letter-spacing="1.6" fill="{t["cyan"]}">PRODUCT CYBERSECURITY</text>')
     add('        </g>')
     add(f'        <line x1="-86" y1="204" x2="86" y2="204" stroke="{t["stroke"]}" stroke-width="1"/>')
 
@@ -603,9 +593,9 @@ CO_CMD = "./whoami --scope full"
 CO_CMD_X, CO_CMD_SIZE = 142, 19
 
 CO_ROLES = [
-    "Cybersecurity | Automotive Cybersecurity",
-    "AI Agent Security",
-    "Automotive &amp; Embedded",
+    PROFILE_TITLE,
+    "Firmware Trust",
+    "AI Agent Governance",
     "Detection &amp; Response",
 ]
 CO_PILLS = [["AI Security", "Threat Modeling", "CAN / UDS"],
@@ -634,9 +624,8 @@ def hero_compact(t: dict) -> str:
 
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{CO_W}" height="{CO_H}" '
         f'viewBox="0 0 {CO_W} {CO_H}" role="img" '
-        f'aria-label="Micheal Wolski — Cybersecurity | Automotive Cybersecurity. '
-        f'Embedded security, AI agent security, and security automation.">')
-    add('  <title>Micheal Wolski — Cybersecurity | Automotive Cybersecurity</title>')
+        f'aria-label="Micheal Wolski — {PROFILE_TITLE}. {PROFILE_DETAILS}">')
+    add(f'  <title>Micheal Wolski — {PROFILE_TITLE}</title>')
 
     add('  <defs>')
     add(f'    <linearGradient id="oBg" x1="0%" y1="0%" x2="100%" y2="100%">'
@@ -645,8 +634,6 @@ def hero_compact(t: dict) -> str:
     add(f'    <linearGradient id="oName" x1="0%" y1="0%" x2="100%" y2="0%">'
         f'<stop offset="0%" stop-color="{t["cyan_l"]}"/><stop offset="48%" stop-color="{t["blue"]}"/>'
         f'<stop offset="100%" stop-color="{t["green"]}"/>'
-        f'<animate attributeName="x1" values="-40%;60%;-40%" dur="9s" repeatCount="indefinite"/>'
-        f'<animate attributeName="x2" values="60%;160%;60%" dur="9s" repeatCount="indefinite"/>'
         f'</linearGradient>')
     add(f'    <linearGradient id="oEdge" x1="0%" y1="0%" x2="100%" y2="100%">'
         f'<stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0.85"/>'
@@ -675,9 +662,7 @@ def hero_compact(t: dict) -> str:
     add('  </defs>')
 
     add('  <style>')
-    add('    .fade{animation:fadeIn .7s ease-out backwards}')
     add('    .type{animation:type 1.3s steps(21,end) .35s backwards}')
-    add('    .wipe{animation:wipe .9s cubic-bezier(.16,.9,.24,1) 1.9s backwards}')
     add('    .grow{transform-box:fill-box;transform-origin:center;'
         'animation:grow .8s cubic-bezier(.16,.9,.24,1) 2.5s backwards}')
     add('    .drift-a{animation:driftA 13s ease-in-out infinite}')
@@ -692,10 +677,7 @@ def hero_compact(t: dict) -> str:
         f'animation:spin 4.6s linear infinite}}')
     add('    .beat{animation:beat 2.6s ease-in-out infinite}')
     add('    .caret{animation:blink 1.06s steps(1,end) 1.65s infinite}')
-    add('    .live{animation:live 2.2s ease-in-out infinite}')
-    add('    @keyframes fadeIn{from{opacity:0}}')
     add('    @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}')
-    add('    @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}')
     add('    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}')
     add('    @keyframes driftA{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-16px)}}')
     add('    @keyframes driftB{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,14px)}}')
@@ -705,10 +687,9 @@ def hero_compact(t: dict) -> str:
     add('    @keyframes spinBack{to{transform:rotate(-360deg)}}')
     add('    @keyframes beat{0%,100%{opacity:.35}50%{opacity:.9}}')
     add('    @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}')
-    add('    @keyframes live{0%,100%{opacity:.35}50%{opacity:1}}')
     add('    @media (prefers-reduced-motion: reduce){')
-    add('      .fade,.type,.wipe,.grow,.drift-a,.drift-b,.grid-pan,.role,.ring-cw,.ring-ccw,'
-        '.radar,.beat,.caret,.live{animation:none}')
+    add('      .type,.grow,.drift-a,.drift-b,.grid-pan,.role,.ring-cw,.ring-ccw,'
+        '.radar,.beat,.caret{animation:none}')
     add('    }')
     add('  </style>')
 
@@ -770,7 +751,7 @@ def hero_compact(t: dict) -> str:
     add('    </g>')
 
     # ---- name, rule, roles
-    add(f'    <g class="wipe">')
+    add('    <g>')
     add(f'      <text x="{CO_CX}" y="318" text-anchor="middle" font-family="{SANS}" font-size="50" '
         f'font-weight="800" letter-spacing="-0.4" fill="url(#oName)" filter="url(#oGlow)">'
         f'MICHEAL WOLSKI</text>')
@@ -785,11 +766,11 @@ def hero_compact(t: dict) -> str:
     add('    </g>')
 
     # ---- tagline
-    add('    <g class="fade" style="animation-delay:2.8s">')
+    add('    <g>')
     add(f'      <rect x="70" y="394" width="580" height="46" rx="12" fill="{t["panel"]}" '
         f'fill-opacity="{t["panel_op"]}" stroke="{t["cyan"]}" stroke-opacity="0.28" stroke-width="1"/>')
     add(f'      <text x="{CO_CX}" y="423" text-anchor="middle" font-family="{SANS}" font-size="19" '
-        f'fill="{t["text"]}">Security that survives contact with production.</text>')
+        f'fill="{t["text"]}">{PROFILE_TAGLINE}</text>')
     add('    </g>')
 
     # ---- pills, each row centred
@@ -799,8 +780,7 @@ def hero_compact(t: dict) -> str:
         x = CO_CX - total / 2
         y = 458 + row * 44
         for i, (label, w) in enumerate(zip(labels, widths)):
-            delay = round(3.05 + row * 0.2 + i * 0.09, 2)
-            add(f'    <g class="fade" style="animation-delay:{delay}s">')
+            add('    <g>')
             add(f'      <rect x="{x:.1f}" y="{y}" width="{w}" height="36" rx="18" fill="{t["panel"]}" '
                 f'fill-opacity="{t["panel_op"]}" stroke="{t["stroke"]}" stroke-width="1"/>')
             add(f'      <circle cx="{x + 19:.1f}" cy="{y + 18}" r="3.6" fill="{t[DOT_COLORS[i % 3]]}"/>')
@@ -810,15 +790,13 @@ def hero_compact(t: dict) -> str:
             x += w + 12
 
     # ---- status block
-    add('    <g class="fade" style="animation-delay:3.4s">')
+    add('    <g>')
     add(f'      <rect x="70" y="548" width="580" height="60" rx="13" fill="{t["panel"]}" '
         f'fill-opacity="{t["panel_op"]}" stroke="{t["stroke"]}" stroke-width="1"/>')
-    add(f'      <circle class="live" cx="184" cy="570" r="5" fill="{t["green"]}"/>')
-    add(f'      <text x="{CO_CX + 8}" y="576" text-anchor="middle" font-family="{MONO}" '
-        f'font-size="20"><tspan fill="{t["green"]}">OPEN TO WORK</tspan>'
-        f'<tspan fill="{t["dim"]}"> · Michigan, USA</tspan></text>')
+    add(f'      <text x="{CO_CX}" y="576" text-anchor="middle" font-family="{MONO}" '
+        f'font-size="20" fill="{t["green"]}">METRO DETROIT, MICHIGAN</text>')
     add(f'      <text x="{CO_CX}" y="600" text-anchor="middle" font-family="{SANS}" font-size="19" '
-        f'fill="{t["faint"]}">B.S. Information Assurance &amp; Cyber Defense · EMU</text>')
+        f'fill="{t["faint"]}">B.S. Information Assurance &amp; Cyber Defense · EMU, 2026</text>')
     add('    </g>')
 
     add('  </g>')
@@ -1081,7 +1059,7 @@ def _head_glyph(kind: str, colour: str) -> str:
 HEADERS = [
     ("head-about", "About", "person", "cyan"),
     ("head-experience", "Industry Experience", "briefcase", "amber"),
-    ("head-certs", "Certifications", "seal", "amber"),
+    ("head-certs", "Education &amp; Training", "seal", "amber"),
     ("head-projects", "Selected Projects", "layers", "blue"),
     ("head-labs", "Security Labs &amp; Research", "flask", "cyan"),
     ("head-activity", "GitHub Activity", "pulse", "green"),
@@ -1157,9 +1135,9 @@ def _cert_face(kind: str, colour: str) -> str:
     return f'<g {st}><path d="M-3.5 0.3 -1 2.9 3.7 -2.3"/></g>'
 
 
-# title, issuer, seal mark, accent key, area tag
+# title, detail, seal mark, accent key, area tag
 CERTS = [
-    ("CCNA", "Cisco Networking Academy", "route", "blue", "NETWORKING"),
+    ("Networking", "Cisco Networking Academy", "route", "blue", "COURSEWORK"),
     ("IT Help Desk", "IT support &amp; troubleshooting", "headset", "green", "IT SUPPORT"),
 ]
 
@@ -1169,7 +1147,7 @@ CERT_H = CERT_PAD * 2 + CERT_TILE_H
 
 def certs(t: dict) -> str:
     defs, tiles, style = [], [], []
-    for i, (title, issuer, mark, accent, tag) in enumerate(CERTS):
+    for i, (title, detail, mark, accent, tag) in enumerate(CERTS):
         col = t[accent]
         x = CERT_PAD + i * (CERT_TILE_W + CERT_GAP)
         defs.append(
@@ -1198,7 +1176,7 @@ def certs(t: dict) -> str:
         {_cert_face(mark, col)}
       </g>
       <text x="74" y="40" font-family="{SANS}" font-size="17" font-weight="700" fill="{t['head']}">{title}</text>
-      <text x="74" y="60" font-family="{SANS}" font-size="12" fill="{t['dim']}">{issuer}</text>
+      <text x="74" y="60" font-family="{SANS}" font-size="12" fill="{t['dim']}">{detail}</text>
       <path d="M22 86H{CERT_TILE_W - 22}" stroke="{t['stroke']}" stroke-width="1"/>
       <circle class="pip p{i}" cx="30" cy="108" r="3.6" fill="{col}"/>
       <text x="43" y="112" font-family="{MONO}" font-size="10.5" letter-spacing="1.6" fill="{t['faint']}">{tag}</text>
@@ -1206,8 +1184,8 @@ def certs(t: dict) -> str:
   </g>""")
 
     nl = "\n"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CERT_W}" height="{CERT_H}" viewBox="0 0 {CERT_W} {CERT_H}" role="img" aria-label="Certifications">
-  <title>Certifications</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CERT_W}" height="{CERT_H}" viewBox="0 0 {CERT_W} {CERT_H}" role="img" aria-label="Cisco Networking Academy coursework and IT help desk training">
+  <title>Technical training</title>
   <defs>
     <clipPath id="cTile"><rect width="{CERT_TILE_W}" height="{CERT_TILE_H}" rx="14"/></clipPath>
 {nl.join(defs)}
